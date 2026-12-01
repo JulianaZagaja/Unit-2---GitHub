@@ -1,4 +1,5 @@
 import java.rmi.MarshalException;
+import java.util.function.ToDoubleBiFunction;
 
 public class MarketMonitor {
     private double currentPrice;
@@ -16,7 +17,13 @@ currentPrice=0; tickChange=0; highestPrice=0;lowestPrice=0;priceSum=0;
         return priceSum/totalTicks;
     }
     public void processTick(double price){
-
+        if(totalTicks==0){
+            tickChange=0;
+        }else{
+            tickChange=price-currentPrice;
+        }
+        currentPrice=price;
+        totalTicks++;
     }
     public String toString()
     {
