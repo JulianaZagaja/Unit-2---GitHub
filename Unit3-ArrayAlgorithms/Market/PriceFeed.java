@@ -68,7 +68,7 @@ public class PriceFeed
         return data;
     }
     public static void main(String[] args){
-        PriceFeed priceFeed = new PriceFeed("AAPL");
+        PriceFeed priceFeed = new PriceFeed("NVDA");
         try {
             System.out.println(priceFeed.fetchPrice());
         }catch(Exception e){
